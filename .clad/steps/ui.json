@@ -1,0 +1,73 @@
+{
+  "step": "ui",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Raw world-space Text components, not UIKit widgets: these are free-floating labels with no panel, backing or controls, and UIKit 4.0 has no standalone billboard label. UIKitHelpers.ts was not copied because nothing imports UIKit.",
+    "Label hosts are resolved from optional @inputs (pingHintRoot, gapLabelRoot, dragHintRoot, furnitureLabelsRoot, ringLabelsRoot, cameraObject), with a fallback to a recursive name search for PingHint/GapLabel/DragHint/FurnitureDistanceLabels/RingLabels. If an authored host has no Text, one is attached to that host. Pool slots reuse authored children of the pool root, and runtime children are added to reach 6 furniture and 3 ring slots.",
+    "Attach the script to a parent such as UI or SonarRoomRoot, never to one of the label hosts: hiding a label disables its host SceneObject, which would also stop the script's UpdateEvent.",
+    "The soft white outline on the armchair during hover is not done here (view-only text module). It belongs to the scripts step.",
+    "Label size is now set by labelWorldScale (a uniform transform scale, default 10) on top of labelSize 64. PingHint cap height measured at ~6.6 cm (brief asks for 6-8 cm). Secondary labels (drag, furniture, ring) are ~5.0 cm, estimated from the 75% size ratio and not captured."
+  ],
+  "retries": 0,
+  "modules": [
+    {
+      "path": "Assets/Scripts/SonarRoomLabelsUI.ts",
+      "class_name": "SonarRoomLabelsUI",
+      "public_methods": [
+        "setPingHintVisible(visible: boolean): void",
+        "showGapLabel(text: string, state: 'tight' | 'clear', worldPos: vec3): void",
+        "setGapLabelStale(stale: boolean, staleText: string): void",
+        "hideGapLabel(): void",
+        "getGapLabelText(): string",
+        "isGapLabelDimmed(): boolean",
+        "showFurnitureLabel(id: string, text: string, worldPos: vec3, durationSec: number): void",
+        "hideAllFurnitureLabels(): void",
+        "showRingLabels(positions: vec3[], texts: string[], durationSec: number): void",
+        "areRingLabelsVisible(): boolean",
+        "showDragHint(worldPos: vec3): void",
+        "setDragHintPosition(worldPos: vec3): void",
+        "hideDragHint(): void",
+        "isPingHintVisible(): boolean",
+        "getVisibleFurnitureLabelCount(): number",
+        "hideAll(): void"
+      ],
+      "events": []
+    }
+  ],
+  "ui_packages": {
+    "UIKit": {
+      "installed_version": "4.0.0",
+      "contract": "references/uikit-4.0.md",
+      "imports_verified": false
+    },
+    "InteractionKit": {
+      "installed_version": "4.0.0"
+    }
+  },
+  "icons_used": [],
+  "text_only_fallbacks": [
+    "pingHint",
+    "gapLabel",
+    "furnitureDistanceLabel",
+    "ringDistanceLabel",
+    "dragHint"
+  ],
+  "fix": {
+    "issue": "label-readability (hard)",
+    "applied": true,
+    "change": "Added @input labelWorldScale (default 10). ensureText now applies uniform local scale k to every label's Text SceneObject (PingHint, GapLabel, DragHint, furniture and ring pool slots). labelSize stays 64; secondary labels stay at 75% of it.",
+    "scene_value": "Serialized labelWorldScale on the UI SceneObject's SonarRoomLabelsUI component set 9 -> 10 via ExecuteEditorCode, because the first compile had serialized 9.",
+    "measurement": {
+      "method": "CaptureRuntimeViewTool scene mode, front view, distance 100, high detail (1024x768), Headless Preview. Calibrated against the door frame posts (x=+/-45.75 cm, 713 px) = 7.79 px/cm, cross-checked against the armchair top-right edge (x=-30, y=-60).",
+      "pinghint_cap_height_px": 48,
+      "pinghint_cap_height_cm_projected": 6.2,
+      "pinghint_tilt_deg": 21.8,
+      "pinghint_cap_height_cm": 6.6,
+      "pinghint_string_width_cm": 83,
+      "secondary_cap_height_cm_est": 5.0,
+      "before_cap_height_cm": "~0.7 (audit, scale 1); 6.1 measured at scale 9"
+    }
+  },
+  "measured_cap_height_cm": 6.6
+}

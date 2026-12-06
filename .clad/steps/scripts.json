@@ -1,0 +1,459 @@
+{
+ "step": "scripts",
+ "status": "ok",
+ "errors": [],
+ "deviations": [
+  "Anchoring is translation-only at OnStart from cameraObject world position (assumes -Z heading at start, as specified). Room is not re-anchored on later recenters.",
+  "@input floorY removed; replaced by eyeHeightCm (default 150) and pingHintLocalPos (room-local, default 0,90,-150). Any serialized floorY value on the Main ScriptComponent is now ignored - bootstrap need not rewire anything.",
+  "buildRoomLayout(origin: vec3) now returns WORLD coordinates offset by origin (RoomLayout gains origin; floorY == origin.y). All consumers (SceneBuild positions/colliders, PulseController ring origin/clip rect, ArmchairController obstacles/room bounds/drag plane, gap strip, gap/ring/furniture labels) read anchored values, so only Layout and Main changed.",
+  "PingHint host (UI/PingHint, owned by ui) is repositioned by Main via its transform (labelsUI.pingHintRoot or name lookup); SonarRoomLabelsUI.ts untouched.",
+  "LEAF: moveArmchairTo(x,z) takes and returns ROOM-LOCAL cm; getArmchairPosition() returns room-local; new getRoomOrigin(): vec3 (world). DRAG start|end logs are room-local. Numbers are identical to before when the camera starts at origin.",
+  "moveArmchairTo(-102.5,-250) -> 90 cm not executed at runtime this pass (no LEAF run); verified by math in the anchored frame (armchair maxX local -60, table minX local 30; Bookshelf z-range -140..-60 does not intersect).",
+  "verify-scripts warn (not ours): SonarRoomLabelsUI.ts 451 lines (>400) - ui-owned. Main's size warning cleared with a header size reason."
+ ],
+ "retries": 0,
+ "scripts": [
+  {
+   "path": "Assets/Scripts/SonarRoomMain.ts",
+   "role": "entry",
+   "inputs": [
+    {
+     "name": "debugColliders",
+     "type": "boolean"
+    },
+    {
+     "name": "sceneBuild",
+     "type": "SonarRoomSceneBuild"
+    },
+    {
+     "name": "pingInput",
+     "type": "SonarRoomPingInput"
+    },
+    {
+     "name": "pulse",
+     "type": "SonarRoomPulseController"
+    },
+    {
+     "name": "armchair",
+     "type": "SonarRoomArmchairController"
+    },
+    {
+     "name": "labelsUI",
+     "type": "SonarRoomLabelsUI"
+    },
+    {
+     "name": "cameraObject",
+     "type": "SceneObject"
+    },
+    {
+     "name": "pingCooldownSec",
+     "type": "number"
+    },
+    {
+     "name": "clearThresholdCm",
+     "type": "number"
+    },
+    {
+     "name": "gapRoundStepCm",
+     "type": "number"
+    },
+    {
+     "name": "gapLabelHeightCm",
+     "type": "number"
+    },
+    {
+     "name": "labelLiftCm",
+     "type": "number"
+    },
+    {
+     "name": "ringLabelLiftCm",
+     "type": "number"
+    },
+    {
+     "name": "eyeHeightCm",
+     "type": "number"
+    },
+    {
+     "name": "pingHintLocalPos",
+     "type": "vec3"
+    }
+   ]
+  },
+  {
+   "path": "Assets/Scripts/SonarRoomSceneContracts.ts",
+   "role": "contracts",
+   "inputs": []
+  },
+  {
+   "path": "Assets/Scripts/SonarRoomLayout.ts",
+   "role": "catalog",
+   "inputs": []
+  },
+  {
+   "path": "Assets/Scripts/SonarRoomGap.ts",
+   "role": "helper",
+   "inputs": []
+  },
+  {
+   "path": "Assets/Scripts/SonarRoomState.ts",
+   "role": "state",
+   "inputs": []
+  },
+  {
+   "path": "Assets/Scripts/SonarRoomGeometry.ts",
+   "role": "helper",
+   "inputs": []
+  },
+  {
+   "path": "Assets/Scripts/SonarRoomSceneBuild.ts",
+   "role": "scene-build",
+   "inputs": [
+    {
+     "name": "roomRoot",
+     "type": "SceneObject"
+    },
+    {
+     "name": "furnitureRoot",
+     "type": "SceneObject"
+    },
+    {
+     "name": "gapStripObject",
+     "type": "SceneObject"
+    },
+    {
+     "name": "unlitMaterial",
+     "type": "Material"
+    },
+    {
+     "name": "roomColor",
+     "type": "vec4"
+    },
+    {
+     "name": "furnitureColor",
+     "type": "vec4"
+    },
+    {
+     "name": "frameColor",
+     "type": "vec4"
+    },
+    {
+     "name": "outlineThicknessCm",
+     "type": "number"
+    }
+   ]
+  },
+  {
+   "path": "Assets/Scripts/SonarRoomPingInput.ts",
+   "role": "controller",
+   "inputs": []
+  },
+  {
+   "path": "Assets/Scripts/SonarRoomArmchairController.ts",
+   "role": "controller",
+   "inputs": [
+    {
+     "name": "hoverOutlineColor",
+     "type": "vec4"
+    },
+    {
+     "name": "maxRayDistanceCm",
+     "type": "number"
+    }
+   ]
+  },
+  {
+   "path": "Assets/Scripts/SonarRoomPulseController.ts",
+   "role": "controller",
+   "inputs": [
+    {
+     "name": "ringsRoot",
+     "type": "SceneObject"
+    },
+    {
+     "name": "unlitMaterial",
+     "type": "Material"
+    },
+    {
+     "name": "waveSpeedCmPerSec",
+     "type": "number"
+    },
+    {
+     "name": "surfaceGlowSec",
+     "type": "number"
+    },
+    {
+     "name": "ringsDurationSec",
+     "type": "number"
+    },
+    {
+     "name": "outlineSec",
+     "type": "number"
+    },
+    {
+     "name": "pulseColor",
+     "type": "vec4"
+    },
+    {
+     "name": "ringSpacingCm",
+     "type": "number"
+    },
+    {
+     "name": "ringMaxCm",
+     "type": "number"
+    },
+    {
+     "name": "ringLineWidthCm",
+     "type": "number"
+    },
+    {
+     "name": "wavefrontWidthCm",
+     "type": "number"
+    },
+    {
+     "name": "fadeSec",
+     "type": "number"
+    }
+   ]
+  }
+ ],
+ "recompile_status": "ok",
+ "lifecycle_gate": "passed",
+ "typecheck": "clean (lensifyts tsc-only, 11 files, IK stubbed to verified API)",
+ "animation_gated": [],
+ "aabb_applied": true,
+ "fanout": {
+  "files_total": 10,
+  "files_delegated": 7,
+  "spawn_messages": 1,
+  "inline_files": [
+   "SonarRoomSceneContracts.ts",
+   "SonarRoomLayout.ts",
+   "SonarRoomMain.ts"
+  ]
+ },
+ "wiring_manifest": {
+  "hierarchy": {
+   "note": "All groups at identity under SonarRoomRoot. At OnStart Main anchors the room to the camera start pose (roomOrigin = camera - (0,eyeHeightCm,0)) and SceneBuild repositions every Room/* and Furniture/* child to anchored world centres; Main also moves UI/PingHint to roomOrigin + pingHintLocalPos. Authored positions are placeholders.",
+   "SonarRoomRoot": [
+    "Room",
+    "Furniture",
+    "Overlay",
+    "UI",
+    "Controllers"
+   ],
+   "Room": [
+    "Floor",
+    "Ceiling",
+    "WallNear",
+    "WallFar",
+    "WallLeft",
+    "WallRight",
+    "Door",
+    "Window"
+   ],
+   "Furniture": [
+    "Sofa",
+    "CoffeeTable",
+    "Armchair",
+    "Bookshelf",
+    "Desk",
+    "DeskChair"
+   ],
+   "Overlay": [
+    "GapStrip",
+    "PulseRings"
+   ],
+   "UI": [
+    "PingHint",
+    "GapLabel",
+    "DragHint",
+    "FurnitureDistanceLabels",
+    "RingLabels"
+   ]
+  },
+  "materials_required": [
+   {
+    "path": "Assets/Materials/SonarUnlit.mat",
+    "kind": "Unlit",
+    "blend": "Normal (alpha)",
+    "two_sided": true,
+    "base_color": "#F2F6F8 alpha 0.3",
+    "note": "cloned per object at runtime; never black/dark"
+   }
+  ],
+  "attach": [
+   {
+    "script": "SonarRoomMain",
+    "target": "SonarRoomRoot"
+   },
+   {
+    "script": "SonarRoomSceneBuild",
+    "target": "SonarRoomRoot/Controllers",
+    "create_child": "SceneBuild"
+   },
+   {
+    "script": "SonarRoomPingInput",
+    "target": "SonarRoomRoot/Controllers",
+    "create_child": "PingInput"
+   },
+   {
+    "script": "SonarRoomPulseController",
+    "target": "SonarRoomRoot/Controllers",
+    "create_child": "Pulse"
+   },
+   {
+    "script": "SonarRoomArmchairController",
+    "target": "SonarRoomRoot/Furniture/Armchair"
+   },
+   {
+    "script": "SonarRoomLabelsUI",
+    "target": "SonarRoomRoot/UI",
+    "note": "ui step: attach to the UI group, never to a label host"
+   }
+  ],
+  "audio_components": [],
+  "wires": [
+   {
+    "script": "SonarRoomMain",
+    "input": "sceneBuild",
+    "target": "SonarRoomRoot/Controllers/SceneBuild:SonarRoomSceneBuild"
+   },
+   {
+    "script": "SonarRoomMain",
+    "input": "pingInput",
+    "target": "SonarRoomRoot/Controllers/PingInput:SonarRoomPingInput"
+   },
+   {
+    "script": "SonarRoomMain",
+    "input": "pulse",
+    "target": "SonarRoomRoot/Controllers/Pulse:SonarRoomPulseController"
+   },
+   {
+    "script": "SonarRoomMain",
+    "input": "armchair",
+    "target": "SonarRoomRoot/Furniture/Armchair:SonarRoomArmchairController"
+   },
+   {
+    "script": "SonarRoomMain",
+    "input": "labelsUI",
+    "target": "SonarRoomRoot/UI:SonarRoomLabelsUI"
+   },
+   {
+    "script": "SonarRoomMain",
+    "input": "cameraObject",
+    "target": "Camera (scene camera SceneObject)"
+   },
+   {
+    "script": "SonarRoomSceneBuild",
+    "input": "roomRoot",
+    "target": "SonarRoomRoot/Room"
+   },
+   {
+    "script": "SonarRoomSceneBuild",
+    "input": "furnitureRoot",
+    "target": "SonarRoomRoot/Furniture"
+   },
+   {
+    "script": "SonarRoomSceneBuild",
+    "input": "gapStripObject",
+    "target": "SonarRoomRoot/Overlay/GapStrip"
+   },
+   {
+    "script": "SonarRoomSceneBuild",
+    "input": "unlitMaterial",
+    "target": "asset:Assets/Materials/SonarUnlit.mat"
+   },
+   {
+    "script": "SonarRoomPulseController",
+    "input": "ringsRoot",
+    "target": "SonarRoomRoot/Overlay/PulseRings"
+   },
+   {
+    "script": "SonarRoomPulseController",
+    "input": "unlitMaterial",
+    "target": "asset:Assets/Materials/SonarUnlit.mat"
+   },
+   {
+    "script": "SonarRoomLabelsUI",
+    "input": "pingHintRoot",
+    "target": "SonarRoomRoot/UI/PingHint"
+   },
+   {
+    "script": "SonarRoomLabelsUI",
+    "input": "gapLabelRoot",
+    "target": "SonarRoomRoot/UI/GapLabel"
+   },
+   {
+    "script": "SonarRoomLabelsUI",
+    "input": "dragHintRoot",
+    "target": "SonarRoomRoot/UI/DragHint"
+   },
+   {
+    "script": "SonarRoomLabelsUI",
+    "input": "furnitureLabelsRoot",
+    "target": "SonarRoomRoot/UI/FurnitureDistanceLabels"
+   },
+   {
+    "script": "SonarRoomLabelsUI",
+    "input": "ringLabelsRoot",
+    "target": "SonarRoomRoot/UI/RingLabels"
+   },
+   {
+    "script": "SonarRoomLabelsUI",
+    "input": "cameraObject",
+    "target": "Camera (scene camera SceneObject)"
+   }
+  ],
+  "explicit_defaults": []
+ },
+ "leaf_surface": {
+  "component": "SonarRoomMain on SonarRoomRoot",
+  "getters": [
+   "pulseCount",
+   "ignoredPingCount",
+   "gapCm",
+   "gapState",
+   "gapLabelText",
+   "gapLabelDimmed",
+   "ringsVisible",
+   "isDragging",
+   "hoverActive",
+   "pingHintVisible",
+   "isStarted"
+  ],
+  "methods": [
+   "requestPing(source: string): boolean",
+   "getArmchairPosition(): vec3  // ROOM-LOCAL",
+   "moveArmchairTo(x: number, z: number): vec3  // ROOM-LOCAL in/out",
+   "getRoomOrigin(): vec3  // WORLD position of room-local (0,0,0)"
+  ],
+  "armchair_component": "SonarRoomArmchairController.moveTo(x, z): vec3  // WORLD coords (internal; use Main.moveArmchairTo for LEAF)",
+  "logs": [
+   "[SonarRoom] ANCHOR origin=x,y,z",
+   "[SonarRoom] READY",
+   "[SonarRoom] PING #n",
+   "[SonarRoom] PING_IGNORED cooldown",
+   "[SonarRoom] GAP <cm> cm <state>",
+   "[SonarRoom] DRAG start|end x,z",
+   "[SonarRoom] DRAG_BLOCKED <id>",
+   "[SonarRoom] SCENE_BUILD",
+   "[SonarRoom] PING_INPUT attached=<n>",
+   "[SonarRoom] PULSE fire #i"
+  ],
+  "expected": "start gap 60 cm tight; moveArmchairTo(-102.5,-250) (room-local) then ping after 0.5 s -> 90 cm clear; moveArmchairTo(50,-250) clamps to x=-12.5 (DRAG_BLOCKED CoffeeTable); getArmchairPosition() at start = (-72.5,45,-250)",
+  "coordinates": "Room-local cm: origin = wearer start point on floor, -Z ahead, door wall at z=+50, armchair/table gap at z=-250."
+ },
+ "mode": "fix",
+ "fix": {
+  "issue": "placement: room built at fixed world coords; Preview 1 camera starts at (-9,0,-288) past the armchair/table gap",
+  "files_changed": [
+   "Assets/Scripts/SonarRoomLayout.ts",
+   "Assets/Scripts/SonarRoomMain.ts"
+  ],
+  "verification": {
+   "headless_default_pose": "READY + ANCHOR origin=0.0,-150.0,0.0, 0 errors",
+   "headless_camera_(-9,0,-288)": "ANCHOR origin=-9.0,-150.0,-288.0; runtime Armchair (-81.5,-105,-538), CoffeeTable (51,-127.5,-538) = 250 cm ahead (-Z) of camera; WallNear z -237 (50 cm behind); PingHint (-9,-60,-438); start gap 60 cm (armchair maxX -39 -> table minX 21)",
+   "user_preview": "Preview 1 not refreshed (per instructions); it will anchor on its next refresh"
+  }
+ }
+}

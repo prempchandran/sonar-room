@@ -1,0 +1,80 @@
+- !<AssetImportMetadata/08f3acda-6e30-4ba9-8fd2-c9a005716905>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 3b1b247c-705c-4d07-a543-51a7b768b9db
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 3b1b247c-705c-4d07-a543-51a7b768b9db
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 41db5373-1788-4f7c-9bb8-cc49f9298d65
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/41db5373-1788-4f7c-9bb8-cc49f9298d65>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 4efbc0b7-b31e-4c3c-800c-4acbe6d7643d
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    fadeSec: false
+    outlineSec: false
+    pulseColor: false
+    ringLineWidthCm: false
+    ringMaxCm: false
+    ringSpacingCm: false
+    ringsDurationSec: false
+    ringsRoot: false
+    surfaceGlowSec: false
+    unlitMaterial: false
+    waveSpeedCmPerSec: false
+    wavefrontWidthCm: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - ringsRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      unlitMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      waveSpeedCmPerSec: !<float> 400.000000
+      surfaceGlowSec: 1.500000
+      ringsDurationSec: !<float> 4.000000
+      outlineSec: !<float> 6.000000
+      pulseColor: !<Vec4> {x: 0.180000, y: 0.902000, z: 0.839000, w: 1.000000}
+      ringSpacingCm: !<float> 50.000000
+      ringMaxCm: !<float> 300.000000
+      ringLineWidthCm: !<float> 2.000000
+      wavefrontWidthCm: !<float> 6.000000
+      fadeSec: !<float> 1.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject ringsRoot
+    - // @input Asset.Material unlitMaterial
+    - // @input float waveSpeedCmPerSec = 400
+    - // @input float surfaceGlowSec = 1.5
+    - // @input float ringsDurationSec = 4
+    - // @input float outlineSec = 6
+    - '// @input vec4 pulseColor = {0.18,0.902,0.839,1} {"widget":"color"}'
+    - // @input float ringSpacingCm = 50
+    - // @input float ringMaxCm = 300
+    - // @input float ringLineWidthCm = 2
+    - // @input float wavefrontWidthCm = 6
+    - // @input float fadeSec = 1

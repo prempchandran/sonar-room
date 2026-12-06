@@ -1,0 +1,37 @@
+{
+  "step": "audit-static",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "requireAsset lint: 0 requireAsset calls in Assets/Scripts; nothing to resolve (meshes/sfx/icons empty by design).",
+    "Hard Rule 3: Component.Text appears only in SonarRoomLabelsUI.ts (lines 320-328, ensureText on scene-authored label hosts); no UIKit/Text in non-UI scripts. Labels are world-positioned single floating labels (not a magic-offset stack, no hand-rolled panel/button) - found 3 matches: 0 carve-out, 0 violations.",
+    "2b/2c/2d: no theme-private writes, no BackPlate, no Frame/close affordance (no panels in this build).",
+    "Music check skipped: no music planned.",
+    "Manifest<->disk: all 11 manifest scripts (10 scripts + SonarRoomLabelsUI.ts) present. Assets/Materials/SonarUnlit.mat not yet on disk; it is wired by @input unlitMaterial (SceneBuild, PulseController), not requireAsset, and is owned by bootstrap-ui - audit-runtime should confirm it exists and is wired.",
+    "Brief logic verified on disk: cooldown 0.5 s via tryConsumePing (ignored pings counted, not queued, lastPulseTime untouched); armchair never passed to PingInput (pingable=!draggable, Main filters draggable) so grab/drag/release never pings; armchair moves via setWorldPosition with y fixed and rotation untouched, swept AABB block vs room inner walls + all 5 other furniture boxes; gap = horizontal XZ AABB distance rounded to 5 cm; start layout gives 60 cm (armchair max.x -30 vs table min.x 30); clear threshold >=80; texts '<n> cm, too tight' / '<n> cm, clear' / 'Ping to re-check'; pulse 400 cm/s, glow 1.5 s, rings 4 s, outlines 6 s; all palette colours light (no black/dark)."
+  ],
+  "retries": 0,
+  "issues": [
+    {
+      "category": "module-size",
+      "severity": "soft",
+      "file": "Assets/Scripts/SonarRoomLabelsUI.ts",
+      "detail": "444 lines (>400) with no header-comment reason for the size. Candidate split: slot/pool construction + ensureText (lines ~235-330) and billboard/fade update loop into a helper module, leaving the public ui_api surface in the UI component.",
+      "responsible_step": "ui"
+    },
+    {
+      "category": "exposure-knob-cap",
+      "severity": "soft",
+      "file": "Assets/Scripts/SonarRoomPulseController.ts",
+      "detail": "Interactive tier, 10 tunable @inputs (waveSpeedCmPerSec, surfaceGlowSec, ringsDurationSec, outlineSec, pulseColor, ringSpacingCm, ringMaxCm, ringLineWidthCm, wavefrontWidthCm, fadeSec) > ~6 cap. Keep the brief timings + colour; demote ringLineWidthCm, wavefrontWidthCm, ringMaxCm/ringSpacingCm, fadeSec to in-code defaults.",
+      "responsible_step": "scripts"
+    },
+    {
+      "category": "exposure-knob-cap",
+      "severity": "soft",
+      "file": "Assets/Scripts/SonarRoomMain.ts",
+      "detail": "Interactive tier, 8 tunable @inputs (debugColliders, pingCooldownSec, clearThresholdCm, gapRoundStepCm, floorY, gapLabelHeightCm, labelLiftCm, ringLabelLiftCm) > ~6 cap. Keep cooldown/threshold/rounding/debugColliders; consider demoting labelLiftCm and ringLabelLiftCm to constants.",
+      "responsible_step": "scripts"
+    }
+  ]
+}

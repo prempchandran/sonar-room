@@ -1,0 +1,89 @@
+- !<AssetImportMetadata/4506c9ef-d057-45c3-99c7-c287ae98a145>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 99c2eb72-586e-4ab4-9342-9cf4c5374fac
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 99c2eb72-586e-4ab4-9342-9cf4c5374fac
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 09761306-e6d9-406e-b72e-95e77bdaeb9d
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/09761306-e6d9-406e-b72e-95e77bdaeb9d>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 7eb9114f-b598-4f55-bf35-bb617a8471e2
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    armchair: false
+    cameraObject: false
+    clearThresholdCm: false
+    debugColliders: false
+    eyeHeightCm: false
+    gapLabelHeightCm: false
+    gapRoundStepCm: false
+    labelLiftCm: false
+    labelsUI: false
+    pingCooldownSec: false
+    pingHintLocalPos: false
+    pingInput: false
+    pulse: false
+    ringLabelLiftCm: false
+    sceneBuild: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - debugColliders: false
+      sceneBuild: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      pingInput: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      pulse: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      armchair: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
+      labelsUI: !<MappingBased.AssignableType_5> 00000000-0000-0000-0000-000000000000
+      cameraObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      pingCooldownSec: 0.500000
+      clearThresholdCm: !<float> 80.000000
+      gapRoundStepCm: !<float> 5.000000
+      eyeHeightCm: !<float> 150.000000
+      pingHintLocalPos: !<Vec3> {x: 0.000000, y: 90.000000, z: -150.000000}
+      gapLabelHeightCm: !<float> 60.000000
+      labelLiftCm: !<float> 15.000000
+      ringLabelLiftCm: !<float> 5.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input bool debugColliders
+    - // @input AssignableType_1 sceneBuild
+    - // @input AssignableType_2 pingInput
+    - // @input AssignableType_3 pulse
+    - // @input AssignableType_4 armchair
+    - // @input AssignableType_5 labelsUI
+    - // @input SceneObject cameraObject
+    - '// @input float pingCooldownSec = 0.5 {"hint":"Second pinch within this many seconds of a pulse is ignored"}'
+    - "// @input float clearThresholdCm = 80 {\"hint\":\"Gap at or above this is 'clear' (teal)\"}"
+    - '// @input float gapRoundStepCm = 5 {"hint":"Gap label rounding step (cm)"}'
+    - '// @input float eyeHeightCm = 150 {"hint":"Wearer eye height above the floor (cm). Room floor = camera start Y - this."}'
+    - '// @input vec3 pingHintLocalPos = {0,90,-150} {"hint":"Ping hint position in room-local cm (origin = start point on the floor)"}'
+    - '// @input float gapLabelHeightCm = 60 {"hint":"Gap label height above the floor (raised into the Specs FOV)"}'
+    - "// @input float labelLiftCm = 15 {\"hint\":\"Furniture / drag labels sit this far above the object's top\"}"
+    - '// @input float ringLabelLiftCm = 5 {"hint":"Ring labels sit this far above the floor"}'

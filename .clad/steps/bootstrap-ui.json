@@ -1,0 +1,55 @@
+{
+  "step": "bootstrap-ui",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "ThemeManager already existed at scene root (id e4cc465d-cc83-42cf-9600-a1d7f6590e11, _theme=System3 verified); reused, not re-created",
+    "SonarUnlit.mat blendMode rejected as string 'Normal' in the apply (expects number); fixed with one asset-graphql setProperty passInfos.0.blendMode=1 (Normal), read back via Editor API: blend=1, twoSided=true, baseColor=(0.949,0.965,0.973,0.3)",
+    "SonarRoomLabelsUI inputs (5 roots + cameraObject) were wired in the same apply (script was already compiled); read back non-null via scene-graphql",
+    "Project saved via model.project.save() per step contract (bootstrap-scripts still owns project_saved)",
+    "No Text components authored on label hosts; SonarRoomLabelsUI adds them at runtime"
+  ],
+  "retries": 0,
+  "applies_used": 1,
+  "created_roots": [
+    {"name": "ThemeManager", "id": "e4cc465d-cc83-42cf-9600-a1d7f6590e11", "path": "ThemeManager", "preexisting": true},
+    {"name": "SonarRoomRoot", "id": "9f480a9d-2c20-4e7c-86d3-3dce80a36ded", "path": "SonarRoomRoot"},
+    {"name": "Room", "id": "dbb89912-f82f-4265-b0a2-5b26df38214b", "path": "SonarRoomRoot/Room"},
+    {"name": "Furniture", "id": "c543a7f0-a09a-4f0c-988d-1eb29d0573c7", "path": "SonarRoomRoot/Furniture"},
+    {"name": "Overlay", "id": "b8c3106c-244f-4415-8ebf-e2b79d1f897f", "path": "SonarRoomRoot/Overlay"},
+    {"name": "UI", "id": "13ce779b-c47d-4988-acd0-d8000b52135a", "path": "SonarRoomRoot/UI"},
+    {"name": "Controllers", "id": "50fae50e-7739-4416-bcf0-6213e5a983ce", "path": "SonarRoomRoot/Controllers"},
+    {"name": "Floor", "id": "2d7bdf7f-ae23-4399-b86d-c9c6b2163f30", "path": "SonarRoomRoot/Room/Floor"},
+    {"name": "Ceiling", "id": "5ee161af-4dc0-4c95-b030-d3f8a70dedcd", "path": "SonarRoomRoot/Room/Ceiling"},
+    {"name": "WallNear", "id": "b00bf87b-b604-4591-9966-cca5d10969ad", "path": "SonarRoomRoot/Room/WallNear"},
+    {"name": "WallFar", "id": "dd6d96ed-468f-4d66-9edc-0ea1f6063abd", "path": "SonarRoomRoot/Room/WallFar"},
+    {"name": "WallLeft", "id": "c6aa3e07-9a59-4353-af37-b20c7fbec5d8", "path": "SonarRoomRoot/Room/WallLeft"},
+    {"name": "WallRight", "id": "0b2dce2b-2a65-41a3-8f1a-04bd6fb4f4c5", "path": "SonarRoomRoot/Room/WallRight"},
+    {"name": "Door", "id": "9e0396a3-86dc-4ad9-9ec0-63aba01ddc14", "path": "SonarRoomRoot/Room/Door"},
+    {"name": "Window", "id": "66a94719-b117-4591-a7ce-f0788c2a7cea", "path": "SonarRoomRoot/Room/Window"},
+    {"name": "Sofa", "id": "64fd74f8-6c05-4727-a1ba-4d22cfac2d25", "path": "SonarRoomRoot/Furniture/Sofa"},
+    {"name": "CoffeeTable", "id": "a8c4e8aa-d681-4991-999b-e01f98075ee5", "path": "SonarRoomRoot/Furniture/CoffeeTable"},
+    {"name": "Armchair", "id": "6cba6348-3ea8-47c0-b6e0-614f70e0e805", "path": "SonarRoomRoot/Furniture/Armchair"},
+    {"name": "Bookshelf", "id": "7cf364fe-8b34-4cc0-86ef-7b733d4f332f", "path": "SonarRoomRoot/Furniture/Bookshelf"},
+    {"name": "Desk", "id": "69b9b750-0689-4de4-96bf-78c8ce3b233d", "path": "SonarRoomRoot/Furniture/Desk"},
+    {"name": "DeskChair", "id": "1d10a179-028a-4fd1-8da6-7621cde4f1fe", "path": "SonarRoomRoot/Furniture/DeskChair"},
+    {"name": "GapStrip", "id": "344fe58c-3f58-47f5-92fd-5ee8115d7d0e", "path": "SonarRoomRoot/Overlay/GapStrip"},
+    {"name": "PulseRings", "id": "cf2158a4-6bc4-4ade-a4a0-191d9600f219", "path": "SonarRoomRoot/Overlay/PulseRings"},
+    {"name": "PingHint", "id": "7f30b90b-3e16-408e-8f78-1cb74ca2bc6a", "path": "SonarRoomRoot/UI/PingHint"},
+    {"name": "GapLabel", "id": "f77685fd-83c5-403d-aacd-c36017c71ee9", "path": "SonarRoomRoot/UI/GapLabel"},
+    {"name": "DragHint", "id": "41e311a1-88cc-4796-aa20-19775882c978", "path": "SonarRoomRoot/UI/DragHint"},
+    {"name": "FurnitureDistanceLabels", "id": "064464f0-8947-453f-9fdc-826bebbdd616", "path": "SonarRoomRoot/UI/FurnitureDistanceLabels"},
+    {"name": "RingLabels", "id": "06dfa3e5-330a-45ad-8385-cac47dccea7d", "path": "SonarRoomRoot/UI/RingLabels"}
+  ],
+  "apply_errors": [
+    {"op": "createAsset.setProperty", "targetId": "$temp:sonarMat", "propertyPath": "passInfos.0.blendMode", "message": "Type mismatch: property 'blendMode' expects number, got string", "resolved": "asset-graphql setProperty value 1 (Normal), changed=true"}
+  ],
+  "ui_components_attached": [
+    {"object": "SonarRoomRoot/UI", "object_id": "13ce779b-c47d-4988-acd0-d8000b52135a", "script": "Assets/Scripts/SonarRoomLabelsUI.ts", "component_id": "220530b7-005a-4b64-aa12-a3d798579a94",
+     "inputs_bound": {"pingHintRoot": "PingHint", "gapLabelRoot": "GapLabel", "dragHintRoot": "DragHint", "furnitureLabelsRoot": "FurnitureDistanceLabels", "ringLabelsRoot": "RingLabels", "cameraObject": "Camera Object (00000000-0000-0065-0000-000000000064)"}}
+  ],
+  "created_assets": [
+    {"path": "Assets/Materials/SonarUnlit.mat", "id": "e08b2b21-924b-4c57-870b-f747dc02f944", "preset": "UnlitMaterialPreset", "blendMode": "Normal", "twoSided": true, "baseColor": [0.949, 0.965, 0.973, 0.3]}
+  ],
+  "screenshot_paths": []
+}

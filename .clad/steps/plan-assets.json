@@ -1,0 +1,31 @@
+{
+  "step": "plan-assets",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "No mesh assets: the brief's sample living room (floor, walls, door, window, sofa, coffee table, armchair, bookshelf, desk, desk chair) is built as procedural primitive boxes at exact brief dimensions (cm), because gap measurement depends on exact box bounds; downstream builds these in scene/script, not via /build-mesh.",
+    "No SFX and no music: brief explicitly scopes out sound, voice and microphone.",
+    "No icons: the experience has no buttons or HUD panels; all text is world-locked labels on surfaces."
+  ],
+  "retries": 0,
+  "tier": "interactive",
+  "theme": {
+    "style": "clean minimal holographic overlay, thin glowing lines, flat unlit emissive",
+    "palette": "sonar teal (#2EE6D6) primary, warning amber (#FFB020), soft white (#F2F6F8) for hover and text, subtle light grey-blue for room boxes; no black or dark fills (additive display)",
+    "mood": "calm, precise, practical"
+  },
+  "assets": [
+    {
+      "type": "ui",
+      "name": "SonarRoomUI",
+      "description": "World-locked, user-facing text labels only (no floating panels). Light colours, cap height ~6-8 cm, billboarded to face the user, readable from 2-3 m.",
+      "elements": [
+        { "element": "label", "name": "pingHint", "description": "First-run hint lying near the floor ~1 m in front of the user; hides after first ping", "labels": ["Pinch to ping"], "container": "none" },
+        { "element": "label", "name": "gapLabel", "description": "Floats just above the armchair-coffee table gap; amber when < 80 cm, teal when clear; dims to ~50% while dragging; persists until next ping", "labels": ["60 cm, too tight", "90 cm, clear", "125 cm, too tight", "Ping to re-check"], "container": "none" },
+        { "element": "label", "name": "furnitureDistanceLabel", "description": "Pooled per-furniture label just above each object hit by the pulse, nearest-point distance in metres; shows ~6 s then fades", "labels": ["2.5 m", "10.0 m"], "container": "none" },
+        { "element": "label", "name": "ringDistanceLabel", "description": "Floor ring labels lying near the floor facing the user at 1 m / 2 m / 3 m; show with pulse ~4 s then fade", "labels": ["1 m", "2 m", "3 m"], "container": "none" },
+        { "element": "label", "name": "dragHint", "description": "Small label just above the armchair shown on hover, with soft white outline on the chair", "labels": ["Drag to move"], "container": "none" }
+      ]
+    }
+  ]
+}

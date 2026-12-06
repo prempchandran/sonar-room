@@ -1,0 +1,68 @@
+- !<AssetImportMetadata/9928c3ec-feb7-459c-8f60-47c251c57d1f>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> cb4bdba9-cfbf-481c-a3e1-76e164f59f41
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> cb4bdba9-cfbf-481c-a3e1-76e164f59f41
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 6230c801-06e5-4260-87c4-2a9a28fac792
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/6230c801-06e5-4260-87c4-2a9a28fac792>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 27c725f1-b8f8-4cbe-a709-46da9f591fee
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    frameColor: false
+    furnitureColor: false
+    furnitureRoot: false
+    gapStripObject: false
+    outlineThicknessCm: false
+    roomColor: false
+    roomRoot: false
+    unlitMaterial: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - roomRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      furnitureRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      gapStripObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      unlitMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      roomColor: !<Vec4> {x: 0.720000, y: 0.800000, z: 0.900000, w: 0.120000}
+      furnitureColor: !<Vec4> {x: 0.800000, y: 0.860000, z: 0.930000, w: 0.220000}
+      frameColor: !<Vec4> {x: 0.850000, y: 0.900000, z: 0.950000, w: 0.500000}
+      outlineThicknessCm: 1.500000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject roomRoot
+    - // @input SceneObject furnitureRoot
+    - // @input SceneObject gapStripObject
+    - // @input Asset.Material unlitMaterial
+    - '// @input vec4 roomColor = {0.72,0.8,0.9,0.12} {"widget":"color"}'
+    - '// @input vec4 furnitureColor = {0.8,0.86,0.93,0.22} {"widget":"color"}'
+    - '// @input vec4 frameColor = {0.85,0.9,0.95,0.5} {"widget":"color"}'
+    - // @input float outlineThicknessCm = 1.5

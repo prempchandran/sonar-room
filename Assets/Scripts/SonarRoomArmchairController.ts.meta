@@ -1,0 +1,50 @@
+- !<AssetImportMetadata/49e30e40-88f9-4ad1-8878-d7046a9c7e07>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> f6a849bf-d56a-42e5-bed9-f37a77d3c44f
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> f6a849bf-d56a-42e5-bed9-f37a77d3c44f
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 77c4b3d3-2278-4a84-9543-f43fd87f6117
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/77c4b3d3-2278-4a84-9543-f43fd87f6117>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 4a9c6863-d5dd-43ad-a413-8cc6d9d80cde
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    hoverOutlineColor: false
+    maxRayDistanceCm: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - hoverOutlineColor: !<Vec4> {x: 0.949000, y: 0.965000, z: 0.973000, w: 0.900000}
+      maxRayDistanceCm: !<float> 1500.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input vec4 hoverOutlineColor = {0.949,0.965,0.973,0.9} {"widget":"color"}'
+    - // @input float maxRayDistanceCm = 1500

@@ -1,0 +1,29 @@
+{
+  "step": "audit-runtime",
+  "status": "partial",
+  "errors": [],
+  "deviations": [
+    "Read-only. Used the Headless Preview only. Preview 1 was not refreshed or recompiled. Logs were read in tail mode.",
+    "No GLB meshes exist, so the mesh.json aabb_cm size check does not apply. All 14 MeshBuilder boxes have worldScale 1, and their runtime bounds match plan.json size_cm exactly (Floor 400x2x500, Sofa 90x85x210, CoffeeTable 60x45x110, Armchair 85x90x85, Bookshelf 30x180x80, Desk 110x75x55, DeskChair 45x85x45, Door 91.5x211.5, Window 121.5x121.5).",
+    "Furniture overlap check: none. The closest pair is Desk (z max -395) and DeskChair (z min -392.5), 2.5 cm apart. The Armchair/CoffeeTable gap is x -30 to +30 = 60 cm, centred at x=0, z=-250, which is the intended 'too tight' start state.",
+    "Labels that should be hidden at start are disabled at runtime: GapLabel, DragHint, FurnitureLabel_0-5, RingLabel_0-2, GapStripVisual, every PulseOutline and HoverOutline. PulseRings has 0 children. Only PingHint is enabled.",
+    "Every enabled RenderMeshVisual uses 'Clone of SonarUnlit'. Assets/Materials/SonarUnlit.mat and unlit.graphShader are on disk. The front capture shows the room and furniture in light grey-blue, with nothing relying on black.",
+    "ThemeManager is the first root, there is only one, and Scene.scene stores _theme: System3.",
+    "PingHint text is 0.95 to 0.97 (near white). It sits at (0,-60,-150), about 22 degrees below eye level and inside the plan's -24 degree lower FOV edge. It is pitched about -21.8 degrees so it faces the camera.",
+    "Not verified: ping rings, ring labels, the gap label after a ping, and the drag hint all appear only after interaction. This step has no gesture tools, so their sizes and placement are left to the orchestrator's play-through.",
+    "The runtime bounds for PingHint Text read as a 20x20 cm round box, which is treated as a fallback value. Text size was measured from scene-mode ortho captures with a known extent instead (center (0,-60,-150), distance 40 and 60)."
+  ],
+  "retries": 0,
+  "issues": [
+    {
+      "category": "label-readability",
+      "severity": "hard",
+      "file": "Assets/Scripts/SonarRoomLabelsUI.ts",
+      "detail": "The 'Pinch to ping' hint is far too small. With labelSize 64 and worldScale 1, ortho captures measure the whole string at about 6 to 9 cm wide, with a cap height under 1 cm (about 0.6 to 0.9 cm). The brief asks for a cap height of about 6 to 8 cm at this 1.6 m distance, so the text is roughly 8 to 10 times too small. GapLabel, DragHint, furniture labels and ring labels use the same labelSize path (75% of it for the secondary labels), so they are expected to be at least as small, though they could not be measured at rest. ui.json already flagged that the ~7 cm cap height had not been checked. Fix: raise the default labelSize, or apply a scale to the label host objects in ensureText/makeSlot, so the cap height is about 7 cm, then confirm with a capture.",
+      "responsible_step": "ui"
+    }
+  ],
+  "scene_saved": true,
+  "debris_found": [],
+  "runtime_log_status": "clean"
+}

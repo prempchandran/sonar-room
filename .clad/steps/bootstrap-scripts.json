@@ -1,0 +1,42 @@
+{
+  "step": "bootstrap-scripts",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Applied the wiring_manifest in one VirtualScene apply: created Controllers/SceneBuild, Controllers/PingInput and Controllers/Pulse with their ScriptComponents; added SonarRoomMain to SonarRoomRoot and SonarRoomArmchairController to Furniture/Armchair. SceneObject and material @inputs were set in the same apply because the scripts were already compiled.",
+    "Wired the 5 script-component refs on Main (sceneBuild, pingInput, pulse, armchair, labelsUI) with scene-graphql setProperty REFERENCE using plain-string UUIDs. All returned success with changed=true.",
+    "scene-graphql getProperty reads references back as {}, so all 18 refs were read back through the Editor API instead. All are non-null, including the 6 SonarRoomLabelsUI refs that bootstrap-ui wired.",
+    "Reused SonarRoomLabelsUI (220530b7) and every bootstrap-ui root by id. Nothing was re-created.",
+    "Placement was measured in one runtime bounds query on the MeshBuilder boxes SceneBuild creates at runtime. No GLB meshes exist and no wire-time colliders were made: SceneBuild creates 12 colliders at runtime.",
+    "Viewport-escape check does not apply: the room is an environment around the user (camera at origin, floor y=-150, room x +/-200, z +50..-450). The armchair/coffee-table gap is centred at x=0, z=-250, straight ahead: armchair maxX=-30, table minX=+30, giving 60 cm, which matches the expected 'too tight' start state."
+  ],
+  "retries": 0,
+  "applies_used": 1,
+  "wired_inputs": [
+    {"component": "SonarRoomMain@SonarRoomRoot (3a2bc453)", "input": "sceneBuild", "target": "SonarRoomSceneBuild a48cee20", "via": "scene-graphql", "verified": true},
+    {"component": "SonarRoomMain@SonarRoomRoot (3a2bc453)", "input": "pingInput", "target": "SonarRoomPingInput 20af3152", "via": "scene-graphql", "verified": true},
+    {"component": "SonarRoomMain@SonarRoomRoot (3a2bc453)", "input": "pulse", "target": "SonarRoomPulseController 857f2086", "via": "scene-graphql", "verified": true},
+    {"component": "SonarRoomMain@SonarRoomRoot (3a2bc453)", "input": "armchair", "target": "SonarRoomArmchairController 39849a0f", "via": "scene-graphql", "verified": true},
+    {"component": "SonarRoomMain@SonarRoomRoot (3a2bc453)", "input": "labelsUI", "target": "SonarRoomLabelsUI 220530b7", "via": "scene-graphql", "verified": true},
+    {"component": "SonarRoomMain@SonarRoomRoot (3a2bc453)", "input": "cameraObject", "target": "Camera Object", "via": "VirtualScene", "verified": true},
+    {"component": "SonarRoomSceneBuild@Controllers/SceneBuild (a48cee20)", "input": "roomRoot", "target": "Room", "via": "VirtualScene", "verified": true},
+    {"component": "SonarRoomSceneBuild@Controllers/SceneBuild (a48cee20)", "input": "furnitureRoot", "target": "Furniture", "via": "VirtualScene", "verified": true},
+    {"component": "SonarRoomSceneBuild@Controllers/SceneBuild (a48cee20)", "input": "gapStripObject", "target": "GapStrip", "via": "VirtualScene", "verified": true},
+    {"component": "SonarRoomSceneBuild@Controllers/SceneBuild (a48cee20)", "input": "unlitMaterial", "target": "Assets/Materials/SonarUnlit.mat", "via": "VirtualScene", "verified": true},
+    {"component": "SonarRoomPulseController@Controllers/Pulse (857f2086)", "input": "ringsRoot", "target": "PulseRings", "via": "VirtualScene", "verified": true},
+    {"component": "SonarRoomPulseController@Controllers/Pulse (857f2086)", "input": "unlitMaterial", "target": "Assets/Materials/SonarUnlit.mat", "via": "VirtualScene", "verified": true}
+  ],
+  "apply_errors": [],
+  "placement": {"overlaps": [], "containment_violations": [], "viewport_escapes": []},
+  "synckit_hygiene": null,
+  "project_saved": true,
+  "created_roots": [
+    {"name": "SceneBuild", "id": "d8a7de8e-cf26-49f2-beaa-7dd07dec10d2", "path": "SonarRoomRoot/Controllers/SceneBuild", "component_id": "a48cee20-fa41-4899-8039-8c24ee4d848b"},
+    {"name": "PingInput", "id": "5ae93445-6fa2-45ee-bf27-7d98b460008b", "path": "SonarRoomRoot/Controllers/PingInput", "component_id": "20af3152-83dd-4fb4-9874-2ea86cfe14e1"},
+    {"name": "Pulse", "id": "67f688aa-685b-4429-887c-a7d235e5d07a", "path": "SonarRoomRoot/Controllers/Pulse", "component_id": "857f2086-5942-4b2b-ac2c-de4eaed0a658"}
+  ],
+  "component_ids": {"SonarRoomMain": "3a2bc453-c276-4deb-9110-3db6852681ce", "SonarRoomArmchairController": "39849a0f-de4e-4ec0-8bee-d685ff6235a1"},
+  "runtime_log": ["[SonarRoomLabelsUI] ready=true furniture=6 rings=3 camera=yes", "[SonarRoom] SCENE_BUILD boxes=14 colliders=12", "[SonarRoom] PING_INPUT attached=11", "[SonarRoom] READY surfaces=11 cooldown=0.5"],
+  "screenshot_paths": ["C:/Users/PREMCHANDRAN/.claude/projects/C--Users-PREMCHANDRAN-OneDrive-Desktop-HACKATHONS-Lenstudio-1/cd1b2586-2e4c-4ba9-800e-36ff0ea1db0c/tool-results/mcp-lens-studio-blob-1796581414164-09q7kn.jpg"],
+  "runtime_log_status": "clean"
+}

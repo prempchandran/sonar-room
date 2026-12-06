@@ -1,0 +1,497 @@
+{
+ "step": "plan",
+ "status": "ok",
+ "errors": [],
+ "deviations": [
+  "Placement: at real scale (eye 150 cm), the floor gap 2.5 m ahead is ~31 deg below eye line, under the Specs lower FOV edge (~-24 deg). Gap label raised 60 cm above floor (~-20 deg) and 'Pinch to ping' hint placed at y=-60, z=-150 instead of floor level 1 m ahead so both are in view at start; the amber floor strip needs a slight downward glance. floorY is an @input.",
+  "Ping input: SIK Interactables on every fixed surface (floor, walls, ceiling, fixed furniture), which enclose the user, so pinching 'empty space' always hits a surface; the armchair Interactable never routes to ping.",
+  "Coffee table long axis along z facing the sofa (right wall) so the armchair-table gap lies along x across the straight door->window path at x=0, z=-250."
+ ],
+ "retries": 0,
+ "tier": "interactive",
+ "theme": {
+  "style": "clean minimal holographic overlay, thin glowing lines, flat unlit emissive",
+  "palette": "sonar teal (#2EE6D6) primary, warning amber (#FFB020), soft white (#F2F6F8) for hover and text, subtle light grey-blue for room boxes; no black or dark fills (additive display)",
+  "mood": "calm, precise, practical"
+ },
+ "assets": [
+  {
+   "type": "ui",
+   "name": "SonarRoomUI",
+   "description": "World-locked, user-facing text labels only (no floating panels). Light colours, cap height ~6-8 cm, billboarded to face the user, readable from 2-3 m.",
+   "elements": [
+    {
+     "element": "label",
+     "name": "pingHint",
+     "description": "First-run hint lying near the floor ~1 m in front of the user; hides after first ping",
+     "labels": [
+      "Pinch to ping"
+     ],
+     "container": "none"
+    },
+    {
+     "element": "label",
+     "name": "gapLabel",
+     "description": "Floats just above the armchair-coffee table gap; amber when < 80 cm, teal when clear; dims to ~50% while dragging; persists until next ping",
+     "labels": [
+      "60 cm, too tight",
+      "90 cm, clear",
+      "125 cm, too tight",
+      "Ping to re-check"
+     ],
+     "container": "none"
+    },
+    {
+     "element": "label",
+     "name": "furnitureDistanceLabel",
+     "description": "Pooled per-furniture label just above each object hit by the pulse, nearest-point distance in metres; shows ~6 s then fades",
+     "labels": [
+      "2.5 m",
+      "10.0 m"
+     ],
+     "container": "none"
+    },
+    {
+     "element": "label",
+     "name": "ringDistanceLabel",
+     "description": "Floor ring labels lying near the floor facing the user at 1 m / 2 m / 3 m; show with pulse ~4 s then fade",
+     "labels": [
+      "1 m",
+      "2 m",
+      "3 m"
+     ],
+     "container": "none"
+    },
+    {
+     "element": "label",
+     "name": "dragHint",
+     "description": "Small label just above the armchair shown on hover, with soft white outline on the chair",
+     "labels": [
+      "Drag to move"
+     ],
+     "container": "none"
+    }
+   ]
+  }
+ ],
+ "spatial_layout": [
+  {
+   "name": "SonarRoomRoot",
+   "position_cm": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "size_cm": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "frame": "world",
+   "note": "scene-root container at world origin (local==world for children); camera starts at (0,0,0) facing -Z, eye 150 cm above floor (floorY @input = -150)"
+  },
+  {
+   "name": "Room/Floor",
+   "position_cm": {
+    "x": 0,
+    "y": -151,
+    "z": -200
+   },
+   "size_cm": {
+    "x": 400,
+    "y": 2,
+    "z": 500
+   },
+   "frame": "world",
+   "note": "top face y=-150; x -200..200, z -450..50; subtle light grey-blue low alpha; ping collider"
+  },
+  {
+   "name": "Room/Ceiling",
+   "position_cm": {
+    "x": 0,
+    "y": 111,
+    "z": -200
+   },
+   "size_cm": {
+    "x": 400,
+    "y": 2,
+    "z": 500
+   },
+   "frame": "world",
+   "note": "room height 260 (y -150..110); ping collider + faint edge lines"
+  },
+  {
+   "name": "Room/WallNear",
+   "position_cm": {
+    "x": 0,
+    "y": -20,
+    "z": 51
+   },
+   "size_cm": {
+    "x": 400,
+    "y": 260,
+    "z": 2
+   },
+   "frame": "world",
+   "note": "door wall behind user; inner face z=50"
+  },
+  {
+   "name": "Room/WallFar",
+   "position_cm": {
+    "x": 0,
+    "y": -20,
+    "z": -451
+   },
+   "size_cm": {
+    "x": 400,
+    "y": 260,
+    "z": 2
+   },
+   "frame": "world",
+   "note": "window wall; inner face z=-450"
+  },
+  {
+   "name": "Room/WallLeft",
+   "position_cm": {
+    "x": -201,
+    "y": -20,
+    "z": -200
+   },
+   "size_cm": {
+    "x": 2,
+    "y": 260,
+    "z": 500
+   },
+   "frame": "world",
+   "note": "inner face x=-200"
+  },
+  {
+   "name": "Room/WallRight",
+   "position_cm": {
+    "x": 201,
+    "y": -20,
+    "z": -200
+   },
+   "size_cm": {
+    "x": 2,
+    "y": 260,
+    "z": 500
+   },
+   "frame": "world",
+   "note": "inner face x=200"
+  },
+  {
+   "name": "Room/Door",
+   "position_cm": {
+    "x": 0,
+    "y": -45,
+    "z": 49
+   },
+   "size_cm": {
+    "x": 90,
+    "y": 210,
+    "z": 1
+   },
+   "frame": "world",
+   "note": "on near wall 50 cm behind start; outline only"
+  },
+  {
+   "name": "Room/Window",
+   "position_cm": {
+    "x": 0,
+    "y": 0,
+    "z": -449
+   },
+   "size_cm": {
+    "x": 120,
+    "y": 120,
+    "z": 1
+   },
+   "frame": "world",
+   "note": "far wall, sill 90 cm above floor, directly behind the gap on the door->window path; outline only"
+  },
+  {
+   "name": "Furniture/Sofa",
+   "position_cm": {
+    "x": 155,
+    "y": -107.5,
+    "z": -250
+   },
+   "size_cm": {
+    "x": 90,
+    "y": 85,
+    "z": 210
+   },
+   "frame": "world",
+   "note": "against right wall, length along z; x 110..200, z -355..-145; fixed"
+  },
+  {
+   "name": "Furniture/CoffeeTable",
+   "position_cm": {
+    "x": 60,
+    "y": -127.5,
+    "z": -250
+   },
+   "size_cm": {
+    "x": 60,
+    "y": 45,
+    "z": 110
+   },
+   "frame": "world",
+   "note": "x 30..90, z -305..-195; 20 cm from sofa; fixed; gap partner"
+  },
+  {
+   "name": "Furniture/Armchair",
+   "position_cm": {
+    "x": -72.5,
+    "y": -105,
+    "z": -250
+   },
+   "size_cm": {
+    "x": 85,
+    "y": 90,
+    "z": 85
+   },
+   "frame": "world",
+   "note": "x -115..-30, z -292.5..-207.5; DRAGGABLE (SIK Interactable + box collider); gap to CoffeeTable along x = 60 cm (near); x -102.5 gives 90 cm"
+  },
+  {
+   "name": "Furniture/Bookshelf",
+   "position_cm": {
+    "x": -185,
+    "y": -60,
+    "z": -100
+   },
+   "size_cm": {
+    "x": 30,
+    "y": 180,
+    "z": 80
+   },
+   "frame": "world",
+   "note": "against left wall x -200..-170, z -140..-60; fixed"
+  },
+  {
+   "name": "Furniture/Desk",
+   "position_cm": {
+    "x": -135,
+    "y": -112.5,
+    "z": -422.5
+   },
+   "size_cm": {
+    "x": 110,
+    "y": 75,
+    "z": 55
+   },
+   "frame": "world",
+   "note": "far-left corner x -190..-80, z -450..-395; fixed"
+  },
+  {
+   "name": "Furniture/DeskChair",
+   "position_cm": {
+    "x": -135,
+    "y": -107.5,
+    "z": -370
+   },
+   "size_cm": {
+    "x": 45,
+    "y": 85,
+    "z": 45
+   },
+   "frame": "world",
+   "note": "in front of desk, z -392.5..-347.5; fixed"
+  },
+  {
+   "name": "Overlay/GapStrip",
+   "position_cm": {
+    "x": 0,
+    "y": -149.5,
+    "z": -250
+   },
+   "size_cm": {
+    "x": 60,
+    "y": 1,
+    "z": 85
+   },
+   "frame": "world",
+   "note": "floor strip between Armchair and CoffeeTable, resized at runtime to measured gap; amber/teal; 0.5 cm above floor"
+  },
+  {
+   "name": "Overlay/PulseRings",
+   "position_cm": {
+    "x": 0,
+    "y": -149.4,
+    "z": 0
+   },
+   "size_cm": {
+    "x": 600,
+    "y": 0.2,
+    "z": 600
+   },
+   "frame": "world",
+   "note": "runtime: origin = camera projected to floor; rings every 50 cm to 300 cm, 2 cm lines; wavefront ring expands at 400 cm/s"
+  },
+  {
+   "name": "UI/GapLabel",
+   "position_cm": {
+    "x": 0,
+    "y": -90,
+    "z": -250
+   },
+   "size_cm": {
+    "x": 60,
+    "y": 8,
+    "z": 1
+   },
+   "frame": "world",
+   "note": "SonarRoomLabelsUI; 60 cm above floor over the gap (inside lower FOV edge at 2.5 m); billboard"
+  },
+  {
+   "name": "UI/PingHint",
+   "position_cm": {
+    "x": 0,
+    "y": -60,
+    "z": -150
+   },
+   "size_cm": {
+    "x": 45,
+    "y": 8,
+    "z": 1
+   },
+   "frame": "world",
+   "note": "SonarRoomLabelsUI 'Pinch to ping'; raised from floor into view (~-22 deg); billboard"
+  },
+  {
+   "name": "UI/DragHint",
+   "position_cm": {
+    "x": -72.5,
+    "y": -45,
+    "z": -250
+   },
+   "size_cm": {
+    "x": 40,
+    "y": 6,
+    "z": 1
+   },
+   "frame": "world",
+   "note": "SonarRoomLabelsUI; 15 cm above armchair top; follows armchair; billboard"
+  },
+  {
+   "name": "UI/FurnitureDistanceLabels",
+   "position_cm": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "size_cm": {
+    "x": 25,
+    "y": 6,
+    "z": 1
+   },
+   "frame": "world",
+   "note": "SonarRoomLabelsUI pool of 6; runtime pos = object top centre + 15 cm; billboard"
+  },
+  {
+   "name": "UI/RingLabels",
+   "position_cm": {
+    "x": 0,
+    "y": -145,
+    "z": -200
+   },
+   "size_cm": {
+    "x": 15,
+    "y": 6,
+    "z": 1
+   },
+   "frame": "world",
+   "note": "SonarRoomLabelsUI x3; runtime at radius 100/200/300 cm along camera forward, y floor+5, facing user"
+  }
+ ],
+ "script_plan": {
+  "files": [
+   "Assets/Scripts/SonarRoomMain.ts",
+   "Assets/Scripts/SonarRoomSceneContracts.ts",
+   "Assets/Scripts/SonarRoomLayout.ts",
+   "Assets/Scripts/SonarRoomGap.ts",
+   "Assets/Scripts/SonarRoomState.ts",
+   "Assets/Scripts/SonarRoomGeometry.ts",
+   "Assets/Scripts/SonarRoomSceneBuild.ts",
+   "Assets/Scripts/SonarRoomPingInput.ts",
+   "Assets/Scripts/SonarRoomArmchairController.ts",
+   "Assets/Scripts/SonarRoomPulseController.ts",
+   "Assets/Scripts/SonarRoomLabelsUI.ts"
+  ],
+  "ownership": {
+   "SonarRoomMain.ts": "@component on SonarRoomRoot. Orchestrates PingInput -> State cooldown -> PulseController + gap measure -> LabelsUI; Armchair events -> LabelsUI stale/hint. Public LEAF surface: pulseCount, ignoredPingCount, gapCm, gapState ('none'|'tight'|'clear'), gapLabelText, gapLabelDimmed, ringsVisible, isDragging, hoverActive, pingHintVisible, getArmchairPosition(): vec3, requestPing(source: string): boolean. Logs '[SonarRoom] PING #n', '[SonarRoom] PING_IGNORED cooldown', '[SonarRoom] GAP <cm> cm <state>', '[SonarRoom] DRAG start|end x,z', '[SonarRoom] DRAG_BLOCKED <id>'.",
+   "SonarRoomSceneContracts.ts": "Plain TS: stable authored SceneObject names (SonarRoomRoot, Room/*, Furniture/*, Overlay/*, UI/*) and log tag.",
+   "SonarRoomLayout.ts": "Plain TS: single source of truth for room extents + furniture boxes {id, centerCm, sizeCm, draggable} at brief sizes (relative to floorY); armchair start. No scene access.",
+   "SonarRoomGap.ts": "Plain TS pure math: AABB, horizontalGapCm(a,b), roundTo(v, step), nearestPointDistanceCm(p, box), resolveArmchairMove(cur, desired, obstacles, roomBounds) -> {pos, blockedBy|null} (per-axis slide, no penetration).",
+   "SonarRoomState.ts": "Plain TS: owns pulseCount, lastPulseTime, ignoredPingCount, tryConsumePing(nowSec, cooldownSec): boolean, gapCm/gapState/stale.",
+   "SonarRoomGeometry.ts": "Plain TS: MeshBuilder helpers - box faces, box edge outline, floor ring annulus, floor strip quad; unlit, no dark fills.",
+   "SonarRoomSceneBuild.ts": "@component: builds placeholder box meshes + box ColliderComponents + hidden outline children under the authored Room/* and Furniture/* SceneObjects from SonarRoomLayout; never creates the semantic roots.",
+   "SonarRoomPingInput.ts": "@component: SIK Interactable on every fixed surface collider (floor, walls, ceiling, fixed furniture); onTriggerEnd from any emits onPingRequested(source); the Armchair Interactable is never subscribed, so grab/drag/release never pings.",
+   "SonarRoomArmchairController.ts": "@component on Furniture/Armchair: SIK Interactable hover -> white outline + onHoverChanged; trigger start/update/end -> ray-to-horizontal-plane drag delta in x/z only (y + rotation locked), blocked via SonarRoomGap.resolveArmchairMove vs walls + fixed furniture; stays on release; public moveTo(x, z): vec3 for LEAF; emits onDragStart/onDragMove/onDragEnd.",
+   "SonarRoomPulseController.ts": "@component: fire(originFloor: vec3) - wavefront ring at waveSpeed; per-surface glow starts when wave reaches it (distance/speed) and fades after surfaceGlowSec; floor rings 50..300 cm visible ringsDurationSec then fade; furniture outline on arrival, fades after outlineSec; emits onFurnitureReached(id, distanceCm); exposes ringsVisible.",
+   "SonarRoomLabelsUI.ts": "UI module per ui_api; passive world-space Text labels billboarded to camera, light colours, cap height ~7 cm; view state only."
+  },
+  "exposure_plan": {
+   "SonarRoomMain.ts": [
+    "pingCooldownSec 0.5",
+    "clearThresholdCm 80",
+    "gapRoundStepCm 5",
+    "floorY -150"
+   ],
+   "SonarRoomPulseController.ts": [
+    "waveSpeedCmPerSec 400",
+    "surfaceGlowSec 1.5",
+    "ringsDurationSec 4",
+    "outlineSec 6",
+    "pulseColor #2EE6D6"
+   ],
+   "SonarRoomArmchairController.ts": [
+    "hoverOutlineColor #F2F6F8"
+   ],
+   "SonarRoomLabelsUI.ts": [
+    "tightColor #FFB020",
+    "clearColor #2EE6D6",
+    "textColor #F2F6F8",
+    "dimmedAlpha 0.5",
+    "labelSize"
+   ],
+   "SonarRoomSceneBuild.ts": [
+    "roomColor light grey-blue low alpha"
+   ]
+  },
+  "references": "SonarRoomMain refs: pingInput, armchair, pulse, labelsUI, sceneBuild, camera. Materials: unlit transparent material assets created by bootstrap (no black/dark).",
+  "leaf_testability": "C1: pinch Floor (or requestPing) -> pulseCount==1, ringsVisible true, false after ~4.5 s. C2: gapCm==60, gapState=='tight', gapLabelText=='60 cm, too tight'. C3: hover armchair -> hoverActive; drag/moveTo -> isDragging, pulseCount unchanged, gapLabelText=='Ping to re-check', gapLabelDimmed; moveTo into CoffeeTable/wall -> clamped. C4: armchair x=-102.5, ping after cooldown -> gapCm==90, 'clear', '90 cm, clear'. C5: two pings within 0.5 s -> second returns false, pulseCount +1 only."
+ },
+ "ui_api": [
+  {
+   "path": "Assets/Scripts/SonarRoomLabelsUI.ts",
+   "class_name": "SonarRoomLabelsUI",
+   "roots": [
+    "UI/PingHint",
+    "UI/GapLabel",
+    "UI/DragHint",
+    "UI/FurnitureDistanceLabels",
+    "UI/RingLabels"
+   ],
+   "public_methods": [
+    "setPingHintVisible(visible: boolean): void",
+    "showGapLabel(text: string, state: 'tight' | 'clear', worldPos: vec3): void",
+    "setGapLabelStale(stale: boolean, staleText: string): void",
+    "hideGapLabel(): void",
+    "getGapLabelText(): string",
+    "isGapLabelDimmed(): boolean",
+    "showFurnitureLabel(id: string, text: string, worldPos: vec3, durationSec: number): void",
+    "hideAllFurnitureLabels(): void",
+    "showRingLabels(positions: vec3[], texts: string[], durationSec: number): void",
+    "areRingLabelsVisible(): boolean",
+    "showDragHint(worldPos: vec3): void",
+    "setDragHintPosition(worldPos: vec3): void",
+    "hideDragHint(): void"
+   ],
+   "events": []
+  }
+ ],
+ "music_included": false
+}

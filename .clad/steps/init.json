@@ -1,0 +1,15 @@
+{
+  "step": "init",
+  "status": "ok",
+  "errors": [],
+  "deviations": ["Ran specs-setup.ts via ExecuteEditorCode path= from a scratchpad copy with only EXPECT_PROJECT filled in (wrong-project guard on)"],
+  "retries": 0,
+  "project_ready": true,
+  "project_path": "C:/Users/PREMCHANDRAN/OneDrive/Desktop/HACKATHONS/Lenstudio_1/Lenstudio_1.esproj",
+  "sik_installed": true,
+  "uikit_installed": true,
+  "blockers": [],
+  "packages_installed": [],
+  "readiness": "projectPath=C:/Users/PREMCHANDRAN/OneDrive/Desktop/HACKATHONS/Lenstudio_1/Lenstudio_1.esproj, isAuthorized=true, targetPlatform=Spectacles, installedPackages=4, deviceTracking=World, sikInstalled=true, uikitInstalled=true, sikPrefab=true",
+  "generators": {"blender": "5.0.0", "node": "v22.23.1", "fast3d": "OK", "specs_text_to_3d": "OK"}
+}
