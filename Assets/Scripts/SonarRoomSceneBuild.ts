@@ -26,7 +26,7 @@ const GAP_STRIP_ALPHA = 0.45;
 // Stacked bands fade upward (base alpha at the floor, ~0 at the top).
 const CURTAIN_NAME = "GapCurtain";
 const CURTAIN_HEIGHT_CM = 100;
-const CURTAIN_BANDS = 10;
+const CURTAIN_BANDS = 25;
 const CURTAIN_BASE_ALPHA = 0.45;
 
 @component

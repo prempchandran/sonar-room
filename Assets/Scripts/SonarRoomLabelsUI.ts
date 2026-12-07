@@ -102,7 +102,8 @@ export class SonarRoomLabelsUI extends BaseScriptComponent {
 
   private static readonly FURNITURE_POOL = 6
   private static readonly RING_POOL = 3
-  private static readonly PING_HINT_SIZE_RATIO = 0.6
+  private static readonly PING_HINT_SIZE_RATIO = 0.92
+  private static readonly PING_HINT_TEXT = "Pinch\nto ping"
 
   onAwake(): void {
     this.setup()
@@ -223,6 +224,12 @@ export class SonarRoomLabelsUI extends BaseScriptComponent {
     return this.furnitureSlots.filter((s) => s.visible).length
   }
 
+  /** World position of the visible distance label for furniture `id`, or null (tests). */
+  getFurnitureLabelWorldPos(id: string): vec3 | null {
+    const slot = this.furnitureSlots.find((s) => s.visible && s.id === id)
+    return slot ? slot.obj.getTransform().getWorldPosition() : null
+  }
+
   /** Hide every label managed by this module. */
   hideAll(): void {
     if (this.pingHint) this.hideSlot(this.pingHint)
@@ -260,9 +267,12 @@ export class SonarRoomLabelsUI extends BaseScriptComponent {
     const primary = this.labelSize > 0 ? this.labelSize : 64
     const secondary = Math.max(1, Math.round(primary * 0.75))
 
-    // Ping hint is deliberately smaller (~50 cm wide) so it sits beside the gap, not over it.
+    // Ping hint is two lines (~6 cm cap, ~50 cm wide) so it sits beside the gap, not over it.
     const hint = Math.max(1, Math.round(primary * SonarRoomLabelsUI.PING_HINT_SIZE_RATIO))
-    if (ping) this.pingHint = this.makeSlot(ping, hint, "Pinch to ping")
+    if (ping) {
+      this.pingHint = this.makeSlot(ping, hint, SonarRoomLabelsUI.PING_HINT_TEXT)
+      this.pingHint.text.text = SonarRoomLabelsUI.PING_HINT_TEXT
+    }
     if (gap) this.gapLabel = this.makeSlot(gap, primary, "")
     if (drag) this.dragHint = this.makeSlot(drag, secondary, "Drag to move")
     if (furn) this.furnitureSlots = this.makePool(furn, "FurnitureLabel", SonarRoomLabelsUI.FURNITURE_POOL, secondary)

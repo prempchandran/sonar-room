@@ -72,6 +72,26 @@ export class SonarRoomC2GapScenario extends Scenario {
     const curtainMidP = projectToScreen(cam, stripRoot.add(new vec3(0, 50, 0)))
     log(`C2 curtain mid-height screen=(${curtainMidP.screen.x.toFixed(3)},${curtainMidP.screen.y.toFixed(3)}) inView=${inView(curtainMidP)}`)
     expectTrue(inView(curtainMidP), "gap curtain at 50 cm height is inside the start camera's view")
+
+    // Gap-pair distance labels: fully inside the start view, clear of the gap label and curtain.
+    await sleep(700) // pulse reaches the armchair/table ~0.5-0.6 s after firing
+    const gapLabelPos = label.getSceneObject().getTransform().getWorldPosition()
+    const LABEL_HALF_W = 12 // "2.2 m" at secondary size
+    const GAP_LABEL_HALF_W = 50 // "60 cm, too tight" at primary size
+    const curtainTopY = stripRoot.y + 100
+    for (const id of ["Armchair", "CoffeeTable"]) {
+      const p = main.labelsUI.getFurnitureLabelWorldPos(id)
+      expectTrue(!!p, `${id} distance label visible`)
+      const left = projectToScreen(cam, p.add(new vec3(-LABEL_HALF_W, 0, 0)))
+      const right = projectToScreen(cam, p.add(new vec3(LABEL_HALF_W, 0, 0)))
+      log(`C2 ${id} label world=${fmt3(p)} screen x ${left.screen.x.toFixed(3)}..${right.screen.x.toFixed(3)} y=${left.screen.y.toFixed(3)}`)
+      expectTrue(inView(left) && inView(right), `${id} distance label fully inside the start view (not clipped)`)
+      const dx = Math.abs(p.x - gapLabelPos.x)
+      const dy = Math.abs(p.y - gapLabelPos.y)
+      expectTrue(dx > GAP_LABEL_HALF_W + LABEL_HALF_W || dy > 20, `${id} label clear of the gap label (dx=${dx.toFixed(1)} dy=${dy.toFixed(1)})`)
+      const inCurtainX = Math.abs(p.x - stripRoot.x) < sScale.x / 2 + LABEL_HALF_W
+      expectTrue(!inCurtainX || p.y >= curtainTopY, `${id} label clear of the gap curtain`)
+    }
     if (!inView(stripP)) {
       log("C2 FINDING strip centre is outside the start view (screen y=" + stripP.screen.y.toFixed(3) + "); only part of the floor glow is in frame")
     }

@@ -25,7 +25,11 @@ import { horizontalGapCm, roundTo, gapRegion, nearestPointDistanceCm, Obstacle }
 import { LOG_TAG, COLORS, SurfaceHandle, FurnitureReachedEvent } from "./SonarRoomSceneContracts";
 
 const STALE_TEXT = "Ping to re-check";
-const FAR_SIDE_LABEL_OFFSET_CM = 15;
+// Armchair / coffee-table distance labels stay within this half-angle of the start view.
+const GAP_PAIR_LABEL_HALF_ANGLE_DEG = 14;
+const GAP_PAIR_LABEL_HALF_WIDTH_CM = 12;
+// Table label sits at least this far above the gap label (and above the table top).
+const GAP_PAIR_LABEL_CLEARANCE_CM = 40;
 
 @component
 export class SonarRoomMain extends BaseScriptComponent {
@@ -373,13 +377,19 @@ export class SonarRoomMain extends BaseScriptComponent {
     }
     const dist = nearestPointDistanceCm(this.cameraPos(), box);
     let labelX = (box.min.x + box.max.x) / 2;
-    if (e.id === this.layout.coffeeTableId) {
-      // Gap partner: put its label past the table's far side so it never meets the gap label.
-      const arm = this.armchair.getAabb();
-      const armLeft = (arm.min.x + arm.max.x) / 2 < labelX;
-      labelX = armLeft ? box.max.x + FAR_SIDE_LABEL_OFFSET_CM : box.min.x - FAR_SIDE_LABEL_OFFSET_CM;
+    let labelY = box.max.y + this.labelLiftCm;
+    const labelZ = (box.min.z + box.max.z) / 2;
+    if (e.id === this.layout.coffeeTableId || e.id === this.layout.armchairId) {
+      // The gap pair sits in the start view: pull their labels inward so the narrow
+      // Specs FOV doesn't clip them, and lift the table's label clear of the gap label.
+      const depth = Math.abs(labelZ - this.roomOrigin.z);
+      const maxOff = Math.max(0, depth * Math.tan(GAP_PAIR_LABEL_HALF_ANGLE_DEG * Math.PI / 180) - GAP_PAIR_LABEL_HALF_WIDTH_CM);
+      labelX = this.roomOrigin.x + Math.max(-maxOff, Math.min(maxOff, labelX - this.roomOrigin.x));
+      if (e.id === this.layout.coffeeTableId) {
+        labelY = Math.max(labelY, this.floorWorldY + this.gapLabelHeightCm + GAP_PAIR_LABEL_CLEARANCE_CM);
+      }
     }
-    const pos = new vec3(labelX, box.max.y + this.labelLiftCm, (box.min.z + box.max.z) / 2);
+    const pos = new vec3(labelX, labelY, labelZ);
     this.labelsUI.showFurnitureLabel(e.id, SonarRoomState.formatMeters(dist), pos, this.pulse.outlineSec);
   }
 

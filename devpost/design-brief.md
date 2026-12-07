@@ -104,3 +104,25 @@ This part is for you, after CLAD finishes.
 5. **Label what you know.** Write "logic proven" next to anything the tests and preview show working, and "feel unproven" next to anything only real glasses could tell you (comfort over time, real hand tracking, real recognition).
 6. **Fix with design notes, not code.** Tell your agent what to change in design terms, for example: "Move the step card 15 cm lower and next to the pan. Make the Next button twice as big. Re-run the tests." If a fix takes under a minute, like nudging a panel, do it yourself in the scene.
 7. **Submit.** Record a video under 3 minutes of your Lens in the preview, public on YouTube. Make your repo public with your Lens Studio project and this `devpost/` folder. Details are on the hackathon site: https://learn-specs.devpost.com/resources
+
+## After the build: what changed from this brief
+
+Recorded after the CLAD build and polish passes on 2026-12-07. Everything below was checked in Lens Studio's preview only; no Specs device was available.
+
+### Deviations from the brief (and why)
+- **Room anchored to the wearer's start pose.** At launch the sample room is placed so the start point is just inside the door: the door wall is 50 cm behind, the floor is 150 cm below eye level, and the armchair/coffee-table gap is 2.5 m straight ahead. The brief assumed a fixed position. Without the anchor, the preview camera started past the gap. The anchor is translation only; it assumes the wearer faces into the room at start and does not re-anchor later.
+- **Gap label raised.** "60 cm, too tight" floats about 60 cm above the floor, not "just above the gap". At real eye height the floor 2.5 m ahead falls below the Specs lower field-of-view edge.
+- **Light curtain added (new, not in the brief).** A soft, semi-transparent curtain rises about 1 m from the gap strip between the armchair and the coffee table and fades upward. It is amber when the gap is tight and turns teal with the strip when it is clear. The floor strip alone sat mostly below the start view; the curtain puts the warning at eye level. The floor strip is kept.
+- **"Pinch to ping" hint moved and reshaped.** The brief placed it near the floor about 1 m ahead. It is now two lines ("Pinch" / "to ping"), about 6 cm cap height and about 45-50 cm wide, placed left of the gap about 2 m ahead and 80 cm below eye level, so it never covers the gap before the first ping. It still hides after the first ping.
+- **Armchair and coffee-table distance labels repositioned.** They are pulled inward to stay inside the start view (within about 14 degrees of centre) instead of sitting exactly above each object's centre. The coffee table's label is raised to about 1 m above the floor, 40 cm above the gap label, so it never overlaps the gap label or the curtain. Other furniture labels still sit just above their object.
+- **Label text size.** The cap height is set by scaling the text: about 6.6 cm for the gap label (measured), about 6 cm for the hint, and about 5 cm for the distance, ring and "Drag to move" labels (estimated, not measured).
+- **Ping targets.** "Pinch anywhere that isn't the armchair" is implemented as pinch targets on every fixed surface (floor, walls, ceiling and fixed furniture). The room surrounds the user, so any pinch lands on one of them.
+- **Floor glow.** The floor has no separate per-surface glow, which would flash all at once. The expanding wavefront ring and the distance rings light it instead. Walls, ceiling and furniture glow as the wave reaches each one.
+- **Coffee table orientation.** The table's long side runs toward the sofa, so the 60 cm gap lies straight across the door-to-window path.
+
+### Test status (LEAF, preview)
+All 6 scenarios pass (criteria 1-5, plus a scripted blocking cross-check). They now also check that the curtain is visible and coloured correctly (amber when tight, teal when clear, and in view at 50 cm height) and that both gap-pair distance labels are fully in the start view, clear of the gap label and curtain. Drags in the tests use a head-aimed ray rather than the simulated hand. Fades and glows are checked through component state, not screenshot comparison. The tests are in `Assets/Tests/`. The `LeafIndex` object is disabled for recording: re-enable it to run the tests again. The "LEAF Plugin Bridge" and "AiPreviewAgent Handler" scene objects are test tooling and draw nothing.
+
+### Logic proven / feel unproven
+- Logic proven (preview): the pulse and rings, the gap measurement and labels (60 cm tight, 90 cm clear, other widths stay amber), dragging and blocking the armchair, the 0.5 s cooldown, the light curtain colour change, and label placement in the start view.
+- Feel unproven: real hand tracking for grabbing a chair about 2.5 m away, detecting real furniture and gaps, how the curtain and labels read on the additive display over time, and comfort with the narrow field of view.
