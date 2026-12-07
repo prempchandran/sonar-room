@@ -1,3 +1,6 @@
+# Demo videos live on YouTube, not in the repo
+*.mp4
+
 # Shipped by Lens Studio
 
 # The lines below are automatically generated and updated by Lens Studio.
