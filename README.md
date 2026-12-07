@@ -2,7 +2,7 @@
 
 **See the space before you move it.** An AR Lens for Snap Spectacles, built for *Learn AR with SPECS* (Devpost x Snap), Round 2.
 
-Demo video: https://youtu.be/tHP7lHNDalA
+Demo video: https://youtu.be/eS2Ukd2NSUE (the stroller scenes at the start and end are AI-generated illustrations; the Lens demo is a screen recording of the Lens Studio preview)
 
 ## What it does
 Rearranging a room? The real question is whether a wheelchair or a stroller can still get through. Sonar Room answers it hands free:
