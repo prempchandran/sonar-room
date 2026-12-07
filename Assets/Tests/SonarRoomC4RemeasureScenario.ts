@@ -38,6 +38,9 @@ export class SonarRoomC4RemeasureScenario extends Scenario {
       expectTrue(rgbClose(sc, col), `${label}: gap strip ${exp.state === "clear" ? "teal" : "amber"}, got ${fmt4(sc)}`)
       expectTrue(rgbClose(lc, col), `${label}: gap label ${exp.state === "clear" ? "teal" : "amber"}, got ${fmt4(lc)}`)
       expectTrue(findSceneObjectByName("GapStripVisual").isEnabledInHierarchy, `${label}: gap strip visible`)
+      const cc = main.gapCurtainColor
+      expectTrue(main.gapCurtainVisible === true, `${label}: gap curtain visible`)
+      expectTrue(!!cc && rgbClose(cc, col), `${label}: gap curtain ${exp.state === "clear" ? "teal" : "amber"}, got ${cc ? fmt4(cc) : "null"}`)
     }
 
     // First pulse: 60 cm tight.

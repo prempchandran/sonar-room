@@ -154,6 +154,19 @@ function inClip(x: number, z: number, minX: number, maxX: number, minZ: number, 
     return x >= minX && x <= maxX && z >= minZ && z <= maxZ;
 }
 
+/** Unit quad standing in the XY plane, x -0.5..0.5, y 0..1, facing +Z (gap curtain band). */
+export function buildVerticalQuadMesh(): RenderMesh {
+    const mb: MeshBuilder = newBuilder();
+    const verts: number[] = [
+        -0.5, 0, 0, 0, 0, 1, 0, 0,
+        0.5, 0, 0, 0, 0, 1, 1, 0,
+        0.5, 1, 0, 0, 0, 1, 1, 1,
+        -0.5, 1, 0, 0, 0, 1, 0, 1,
+    ];
+    const indices: number[] = [0, 1, 2, 0, 2, 3];
+    return finish(mb, verts, indices);
+}
+
 export function buildFloorQuadMesh(): RenderMesh {
     const mb: MeshBuilder = newBuilder();
     const verts: number[] = [

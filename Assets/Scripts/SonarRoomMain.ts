@@ -25,6 +25,7 @@ import { horizontalGapCm, roundTo, gapRegion, nearestPointDistanceCm, Obstacle }
 import { LOG_TAG, COLORS, SurfaceHandle, FurnitureReachedEvent } from "./SonarRoomSceneContracts";
 
 const STALE_TEXT = "Ping to re-check";
+const FAR_SIDE_LABEL_OFFSET_CM = 15;
 
 @component
 export class SonarRoomMain extends BaseScriptComponent {
@@ -69,7 +70,7 @@ export class SonarRoomMain extends BaseScriptComponent {
 
   @input
   @hint("Ping hint position in room-local cm (origin = start point on the floor)")
-  pingHintLocalPos: vec3 = new vec3(0, 90, -150);
+  pingHintLocalPos: vec3 = new vec3(-30, 70, -200);
 
   @input
   @hint("Gap label height above the floor (raised into the Specs FOV)")
@@ -212,6 +213,12 @@ export class SonarRoomMain extends BaseScriptComponent {
   }
   get pingHintVisible(): boolean {
     return this.pingHintShown;
+  }
+  get gapCurtainVisible(): boolean {
+    return this.started ? this.sceneBuild.isGapCurtainVisible() : false;
+  }
+  get gapCurtainColor(): vec4 | null {
+    return this.started ? this.sceneBuild.getGapCurtainColor() : null;
   }
   get isStarted(): boolean {
     return this.started;
@@ -365,7 +372,14 @@ export class SonarRoomMain extends BaseScriptComponent {
       return;
     }
     const dist = nearestPointDistanceCm(this.cameraPos(), box);
-    const pos = new vec3((box.min.x + box.max.x) / 2, box.max.y + this.labelLiftCm, (box.min.z + box.max.z) / 2);
+    let labelX = (box.min.x + box.max.x) / 2;
+    if (e.id === this.layout.coffeeTableId) {
+      // Gap partner: put its label past the table's far side so it never meets the gap label.
+      const arm = this.armchair.getAabb();
+      const armLeft = (arm.min.x + arm.max.x) / 2 < labelX;
+      labelX = armLeft ? box.max.x + FAR_SIDE_LABEL_OFFSET_CM : box.min.x - FAR_SIDE_LABEL_OFFSET_CM;
+    }
+    const pos = new vec3(labelX, box.max.y + this.labelLiftCm, (box.min.z + box.max.z) / 2);
     this.labelsUI.showFurnitureLabel(e.id, SonarRoomState.formatMeters(dist), pos, this.pulse.outlineSec);
   }
 

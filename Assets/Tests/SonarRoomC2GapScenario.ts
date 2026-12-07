@@ -63,6 +63,15 @@ export class SonarRoomC2GapScenario extends Scenario {
     log(`C2 VIEW label=${inView(labelP)} stripCentre=${inView(stripP)} stripFarEdge=${inView(farP)} stripNearEdge=${inView(nearP)}`)
     expectTrue(inView(labelP), "gap label inside the start camera's view frustum")
     expectTrue(inView(farP), "at least the far part of the amber gap strip is inside the start camera's view")
+
+    // Light curtain: rises ~1 m from the strip, amber, readable at eye level from the start view.
+    expectTrue(main.gapCurtainVisible === true, "gap light curtain visible")
+    const cc = main.gapCurtainColor
+    log("C2 curtain colour=" + (cc ? fmt4(cc) : "null"))
+    expectTrue(!!cc && rgbClose(cc, AMBER), `gap curtain amber, got ${cc ? fmt4(cc) : "null"}`)
+    const curtainMidP = projectToScreen(cam, stripRoot.add(new vec3(0, 50, 0)))
+    log(`C2 curtain mid-height screen=(${curtainMidP.screen.x.toFixed(3)},${curtainMidP.screen.y.toFixed(3)}) inView=${inView(curtainMidP)}`)
+    expectTrue(inView(curtainMidP), "gap curtain at 50 cm height is inside the start camera's view")
     if (!inView(stripP)) {
       log("C2 FINDING strip centre is outside the start view (screen y=" + stripP.screen.y.toFixed(3) + "); only part of the floor glow is in frame")
     }

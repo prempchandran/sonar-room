@@ -83,7 +83,7 @@
     - "// @input float clearThresholdCm = 80 {\"hint\":\"Gap at or above this is 'clear' (teal)\"}"
     - '// @input float gapRoundStepCm = 5 {"hint":"Gap label rounding step (cm)"}'
     - '// @input float eyeHeightCm = 150 {"hint":"Wearer eye height above the floor (cm). Room floor = camera start Y - this."}'
-    - '// @input vec3 pingHintLocalPos = {0,90,-150} {"hint":"Ping hint position in room-local cm (origin = start point on the floor)"}'
+    - '// @input vec3 pingHintLocalPos = {-30,70,-200} {"hint":"Ping hint position in room-local cm (origin = start point on the floor)"}'
     - '// @input float gapLabelHeightCm = 60 {"hint":"Gap label height above the floor (raised into the Specs FOV)"}'
     - "// @input float labelLiftCm = 15 {\"hint\":\"Furniture / drag labels sit this far above the object's top\"}"
     - '// @input float ringLabelLiftCm = 5 {"hint":"Ring labels sit this far above the floor"}'

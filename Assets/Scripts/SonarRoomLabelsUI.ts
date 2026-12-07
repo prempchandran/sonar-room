@@ -102,6 +102,7 @@ export class SonarRoomLabelsUI extends BaseScriptComponent {
 
   private static readonly FURNITURE_POOL = 6
   private static readonly RING_POOL = 3
+  private static readonly PING_HINT_SIZE_RATIO = 0.6
 
   onAwake(): void {
     this.setup()
@@ -259,7 +260,9 @@ export class SonarRoomLabelsUI extends BaseScriptComponent {
     const primary = this.labelSize > 0 ? this.labelSize : 64
     const secondary = Math.max(1, Math.round(primary * 0.75))
 
-    if (ping) this.pingHint = this.makeSlot(ping, primary, "Pinch to ping")
+    // Ping hint is deliberately smaller (~50 cm wide) so it sits beside the gap, not over it.
+    const hint = Math.max(1, Math.round(primary * SonarRoomLabelsUI.PING_HINT_SIZE_RATIO))
+    if (ping) this.pingHint = this.makeSlot(ping, hint, "Pinch to ping")
     if (gap) this.gapLabel = this.makeSlot(gap, primary, "")
     if (drag) this.dragHint = this.makeSlot(drag, secondary, "Drag to move")
     if (furn) this.furnitureSlots = this.makePool(furn, "FurnitureLabel", SonarRoomLabelsUI.FURNITURE_POOL, secondary)

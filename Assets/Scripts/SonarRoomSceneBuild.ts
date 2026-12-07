@@ -15,12 +15,19 @@ import {
   buildBoxMesh,
   buildBoxEdgeMesh,
   buildFloorQuadMesh,
+  buildVerticalQuadMesh,
   cloneUnlitMaterial,
   setMaterialColor,
   attachMeshVisual,
 } from "./SonarRoomGeometry";
 
 const GAP_STRIP_ALPHA = 0.45;
+// Light curtain rising from the gap strip so the warning reads at eye level.
+// Stacked bands fade upward (base alpha at the floor, ~0 at the top).
+const CURTAIN_NAME = "GapCurtain";
+const CURTAIN_HEIGHT_CM = 100;
+const CURTAIN_BANDS = 10;
+const CURTAIN_BASE_ALPHA = 0.45;
 
 @component
 export class SonarRoomSceneBuild extends BaseScriptComponent {
@@ -37,6 +44,9 @@ export class SonarRoomSceneBuild extends BaseScriptComponent {
   private built: boolean = false;
   private gapStripVisualObj: SceneObject | null = null;
   private gapStripMaterial: Material | null = null;
+  private curtainObj: SceneObject | null = null;
+  private curtainBands: SceneObject[] = [];
+  private curtainMaterials: Material[] = [];
 
   onAwake(): void {
     if (!this.roomRoot) print(`${LOG_TAG} SceneBuild: missing @input roomRoot`);
@@ -102,16 +112,48 @@ export class SonarRoomSceneBuild extends BaseScriptComponent {
       setMaterialColor(this.gapStripMaterial, new vec4(color.x, color.y, color.z, GAP_STRIP_ALPHA));
     }
     this.gapStripVisualObj.enabled = true;
+    this.showCurtain(sx, color);
   }
 
   hideGapStrip(): void {
     if (this.gapStripVisualObj) {
       this.gapStripVisualObj.enabled = false;
     }
+    if (this.curtainObj) {
+      this.curtainObj.enabled = false;
+    }
   }
 
   isGapStripVisible(): boolean {
     return this.gapStripVisualObj !== null && this.gapStripVisualObj.enabled;
+  }
+
+  isGapCurtainVisible(): boolean {
+    return this.curtainObj !== null && this.curtainObj.enabled;
+  }
+
+  /** Current curtain colour (bottom band, full alpha) for tests; null when not built. */
+  getGapCurtainColor(): vec4 | null {
+    if (this.curtainMaterials.length === 0) {
+      return null;
+    }
+    return this.curtainMaterials[0].mainPass.baseColor;
+  }
+
+  private showCurtain(widthCm: number, color: vec4): void {
+    if (!this.curtainObj) {
+      return;
+    }
+    const bandH: number = CURTAIN_HEIGHT_CM / CURTAIN_BANDS;
+    for (let i = 0; i < this.curtainBands.length; i++) {
+      const t: number = i / CURTAIN_BANDS;
+      const alpha: number = CURTAIN_BASE_ALPHA * Math.pow(1 - t, 1.6);
+      const band: SceneObject = this.curtainBands[i];
+      band.getTransform().setLocalPosition(new vec3(0, i * bandH, 0));
+      band.getTransform().setLocalScale(new vec3(widthCm, bandH, 1));
+      setMaterialColor(this.curtainMaterials[i], new vec4(color.x, color.y, color.z, alpha));
+    }
+    this.curtainObj.enabled = true;
   }
 
   private buildOne(spec: BoxSpec, obj: SceneObject): SurfaceHandle {
@@ -202,6 +244,20 @@ export class SonarRoomSceneBuild extends BaseScriptComponent {
     strip.obj.enabled = false;
     this.gapStripVisualObj = strip.obj;
     this.gapStripMaterial = mat;
+
+    const curtain: SceneObject = global.scene.createSceneObject(CURTAIN_NAME);
+    curtain.setParent(this.gapStripObject);
+    curtain.layer = this.gapStripObject.layer;
+    curtain.getTransform().setLocalPosition(vec3.zero());
+    const bandMesh: RenderMesh = buildVerticalQuadMesh();
+    for (let i = 0; i < CURTAIN_BANDS; i++) {
+      const bandMat: Material = cloneUnlitMaterial(this.unlitMaterial, new vec4(a.x, a.y, a.z, 0));
+      const band = attachMeshVisual(curtain, CURTAIN_NAME + "Band_" + i, bandMesh, bandMat);
+      this.curtainBands.push(band.obj);
+      this.curtainMaterials.push(bandMat);
+    }
+    curtain.enabled = false;
+    this.curtainObj = curtain;
   }
 
   private findChild(root: SceneObject, name: string): SceneObject | null {
